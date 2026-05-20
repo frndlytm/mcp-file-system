@@ -1,0 +1,65 @@
+{
+  "name": "@frndly/mcp-file-system",
+  "description": "An example TypeScript, Next-like MCP server for local file-system.",
+  "type": "module",
+  "version": "0.0.0",
+  "author": "frndlytm@gmail.com",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/frndlytm/mcp",
+  "tags": [
+    "typescript",
+    "package"
+  ],
+  "exports": {
+    "./*/": "./dist/*/index.js",
+    "./*.js": "./dist/*.js",
+    "./*": "./dist/*.js"
+  },
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "dependencies": {
+    "@frndly/mcp": "file:../../package/mcp"
+  },
+  "devDependencies": {
+    "@dotenvx/dotenvx": "^1.61.0",
+    "@eslint/js": "^10.0.1",
+    "@frndly/mcp-file-system": "file:src",
+    "@tsconfig/node-lts": "^24.0.0",
+    "@types/node": "^25.6.0",
+    "@vitest/coverage-v8": "^4.1.4",
+    "eslint": "^10.2.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.8.1",
+    "tsc-alias": "^1.8.16",
+    "tsconfig-paths": "^4.2.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.58.1",
+    "vitest": "^4.1.4"
+  },
+  "scripts": {
+    "prepack": "mkdir -p build && npm run build",
+    "pretest": "npm run check && npm run lint",
+    "preupdate": "npm run login && rm package-lock.json",
+    "preversion": "git diff --quiet && npm run test",
+    "check": "tsc --noEmit && npm audit check --omit=dev",
+    "clean": "git clean -fdqx -e .env*",
+    "build": "tsc --build",
+    "format": "npm run format:src && npm run format:docs",
+    "format:src": "prettier --write src && eslint src --fix",
+    "format:docs": "prettier --write **/*.md",
+    "lint": "eslint src && prettier --check src",
+    "shell": "tsx",
+    "tag:current": "version=$(npm run get:version --silent) && echo \"v${version}\"",
+    "tag:latest": "git describe --tags $(git rev-list --tags --max-count=1)",
+    "start": "vite run main.ts",
+    "test": "vitest run --coverage",
+    "update": "ncu -u && npm install && npm audit fix",
+    "postbuild": "tsc-alias",
+    "postpack": "mv *.tgz build"
+  }
+}

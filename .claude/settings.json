@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(.claude/docs/**)",
+      "Edit(.claude/docs/**)",
+      "Read(docs/**)",
+      "Edit(docs/**)",
+      "Read(src/**)",
+      "Edit(src/**)",
+      "Read(test/**)",
+      "Edit(test/**)",
+      "Bash(npm run *)",
+      "Bash(npm test *)",
+      "Bash(git commit *)",
+      "Bash(* --version)",
+      "Bash(* --help *)"
+    ],
+    "deny": [
+      "Read(./.env*)",
+      "Bash(git * main)",
+      "Bash(git push *main*)"
+    ]
+  }
+}
