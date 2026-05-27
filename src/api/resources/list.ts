@@ -1,7 +1,8 @@
 import fs from "fs/promises";
+import { Dirent } from "fs";
 import path from "path";
 import { pathToFileURL } from "url";
-import mime from "mime-types";
+import mime from "mime";
 
 import { Query } from "@frndly/mcp/server/handlers/Query.js";
 import { ListResourcesRequest, Resource } from "@frndly/mcp/types/index.js";
@@ -12,18 +13,17 @@ export default Query({
   proto: "resources/list",
   call: async ({ root, cursor }: ListResourcesRequest) => {
     return fs
-      .readdir(root, { withFileTypes: true })
-      .then((entries: fs.Dirent[]) => {
+      .readdir(root!, { withFileTypes: true })
+      .then((entries: Dirent[]) => {
         // Transform Dirents into Resources with URI and MIME type
-        const resources: Resource[] = entries.map((entry: fs.Dirent) => {
-          const fullPath = path.join(root, entry.parentPath, entry.name);
+        const resources: Resource[] = entries.map((entry: Dirent) => {
+          const fullPath = path.join(root!, entry.parentPath, entry.name);
           const uri = pathToFileURL(fullPath).href;
-          const { extname } = path.parse(entry.name);
           return entry.isDirectory()
             ? // Use inode/directory MIME type for directories
               { name: entry.name, uri, mimeType: "inode/directory" }
             : // Infer mime-type from file extension
-              { name: entry.name, uri, mimeType: mime.lookup(extname) };
+              { name: entry.name, uri, mimeType: mime.lookup(entry.name) };
         });
 
         // Sort resources by URI and paginate based on cursor

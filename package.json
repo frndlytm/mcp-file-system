@@ -19,17 +19,20 @@
   "types": "dist/index.d.ts",
   "files": [
     "dist",
-    "src"
+    "api",
+    "main.ts"
   ],
   "dependencies": {
-    "@frndly/mcp": "file:../../package/mcp"
+    "@frndly/mcp": "file:../../package/mcp",
+    "express": "^5.2.1",
+    "vite-express": "^0.22.1"
   },
   "devDependencies": {
     "@dotenvx/dotenvx": "^1.61.0",
     "@eslint/js": "^10.0.1",
     "@frndly/mcp-file-system": "file:src",
     "@tsconfig/node-lts": "^24.0.0",
-    "@types/node": "^25.6.0",
+    "@types/node": "^25.9.1",
     "@vitest/coverage-v8": "^4.1.4",
     "eslint": "^10.2.0",
     "eslint-config-prettier": "^10.1.8",
